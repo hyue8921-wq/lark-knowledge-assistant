@@ -109,6 +109,17 @@ def main() -> int:
     table_count = sum(len(item.get("tables", [])) for item in schema.get("bases", []))
     add(checks, "bootstrap_schema", (space_count, category_count, base_count, table_count) == (2, 16, 3, 5),
         f"spaces={space_count}, categories={category_count}, bases={base_count}, tables={table_count}")
+    ordered_wiki_titles = all(
+        [category.get("wiki_title", "").split("｜", 1)[0] for category in space.get("categories", [])]
+        == [str(index) for index in range(1, len(space.get("categories", [])) + 1)]
+        and all(
+            category.get("wiki_title", "").endswith(category.get("title", ""))
+            for category in space.get("categories", [])
+        )
+        for space in schema.get("wiki_spaces", [])
+    )
+    add(checks, "wiki_category_order", ordered_wiki_titles,
+        "numbered Wiki titles map one-to-one to semantic category titles")
     add(checks, "instance_isolation", all([
         schema.get("schema_version") == 4,
         schema.get("resource_owner") == "authenticated_user",

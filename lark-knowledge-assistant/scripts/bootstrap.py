@@ -221,6 +221,7 @@ def make_state(manifest: dict[str, Any], prefix: str) -> dict[str, Any]:
             "categories": {
                 category["key"]: {
                     "title": category["title"],
+                    "wiki_title": category.get("wiki_title", category["title"]),
                     "node_token": None,
                     "obj_token": None,
                 }
@@ -403,8 +404,13 @@ class BootstrapEngine:
             self.ensure_personal_summary_records()
             live_issues = validate_live_state(self.state, self.manifest, self.runner)
             if live_issues:
+                error_code = (
+                    "WIKI_CATEGORY_ORDER_MISMATCH"
+                    if any(issue.startswith("Wiki category order mismatch:") for issue in live_issues)
+                    else "LIVE_VALIDATION_FAILED"
+                )
                 raise BootstrapFailure(
-                    "LIVE_VALIDATION_FAILED",
+                    error_code,
                     "; ".join(live_issues),
                 )
             self.state["status"] = "ready"
@@ -456,7 +462,7 @@ class BootstrapEngine:
             existing = self.recover_unique([
                 "wiki", "+node-list", "--as", "user", "--space-id", space["space_id"],
                 "--page-all", "--page-limit", "0", "--json",
-            ], target["title"], "Wiki node")
+            ], target["wiki_title"], "Wiki node")
         else:
             target["create_attempted_at"] = utc_now()
             self.checkpoint()
@@ -466,7 +472,7 @@ class BootstrapEngine:
         else:
             created = self.runner.run([
                 "wiki", "+node-create", "--as", "user", "--space-id", space["space_id"],
-                "--obj-type", "docx", "--title", target["title"], "--json",
+                "--obj-type", "docx", "--title", target["wiki_title"], "--json",
             ])
             node_token = first_value(created, ("node_token",))
             obj_token = first_value(created, ("obj_token",))
@@ -636,7 +642,11 @@ def plan_summary(state: dict[str, Any]) -> dict[str, Any]:
                 "name": value["name"],
                 "category_count": len(value["categories"]),
                 "categories": [
-                    {"key": category_key, "title": category["title"]}
+                    {
+                        "key": category_key,
+                        "title": category["title"],
+                        "wiki_title": category["wiki_title"],
+                    }
                     for category_key, category in value["categories"].items()
                 ],
             }
@@ -734,12 +744,10 @@ def validate_state(state: dict[str, Any], manifest: dict[str, Any]) -> dict[str,
 
 def direct_items(payload: dict[str, Any]) -> list[dict[str, Any]]:
     for item in iter_dicts(payload):
-        values = item.get("items")
-        if isinstance(values, list) and all(isinstance(value, dict) for value in values):
-            return values
-        records = item.get("records")
-        if isinstance(records, list) and all(isinstance(value, dict) for value in records):
-            return records
+        for key in ("items", "nodes", "records"):
+            values = item.get(key)
+            if isinstance(values, list) and all(isinstance(value, dict) for value in values):
+                return values
     return []
 
 
@@ -766,11 +774,40 @@ def validate_live_state(
         ])
         nodes = direct_items(listed)
         by_token = {str(item.get("node_token")): item for item in nodes if item.get("node_token")}
+        expected_tokens = [
+            str(space["categories"][category["key"]]["node_token"])
+            for category in spec["categories"]
+        ]
+        expected_token_set = set(expected_tokens)
+        actual_tokens = [
+            str(item.get("node_token"))
+            for item in nodes
+            if str(item.get("node_token")) in expected_token_set
+        ]
         for category in spec["categories"]:
             expected = space["categories"][category["key"]]
             actual = by_token.get(str(expected["node_token"]))
-            if not actual or actual.get("title") != expected["title"]:
+            if not actual or actual.get("title") != expected["wiki_title"]:
                 issues.append(f"Wiki node read-back mismatch: {spec['key']}.{category['key']}")
+        if (
+            len(actual_tokens) == len(expected_tokens)
+            and set(actual_tokens) == expected_token_set
+            and actual_tokens != expected_tokens
+        ):
+            title_by_token = {
+                str(item.get("node_token")): str(item.get("title") or "")
+                for item in nodes
+                if item.get("node_token")
+            }
+            actual_titles = [title_by_token[token] for token in actual_tokens]
+            expected_titles = [
+                space["categories"][category["key"]]["wiki_title"]
+                for category in spec["categories"]
+            ]
+            issues.append(
+                f"Wiki category order mismatch: {spec['key']} "
+                f"actual={actual_titles!r} expected={expected_titles!r}"
+            )
 
     for spec in manifest["bases"]:
         base = state["resources"]["bases"][spec["key"]]
