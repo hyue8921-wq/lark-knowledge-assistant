@@ -38,7 +38,7 @@ The private file is outside the installed Skill directory so Skill upgrades cann
 
    `python scripts/bootstrap.py plan --prefix "Codex" --json`
 
-2. Show the planned Wiki spaces, all sixteen domain-category titles, eight personal summary rows, Bases, tables, field counts, and authorization domains to the user.
+2. Show the planned Wiki spaces, all sixteen semantic domain-category titles, their numbered `wiki_title` values, eight personal summary rows, Bases, tables, field counts, and authorization domains to the user.
 3. Check user authentication:
 
    `python scripts/bootstrap.py auth-check --json`
@@ -55,16 +55,18 @@ The private file is outside the installed Skill directory so Skill upgrades cann
    `python scripts/bootstrap.py apply --confirm-create --json`
 
 6. If interrupted, run the same apply command again. The state file records every completed resource and adopts only exact names containing the installation's unique suffix. Recovery performs bounded read retries before issuing another create request so transient visibility delays do not create duplicates.
-7. Verify the result with live read-back:
+7. `apply` must read the root Wiki nodes back and compare the managed node-token sequence with the manifest sequence. A successful creation response is not proof of sidebar order.
+8. Verify the result with live read-back:
 
    `python scripts/bootstrap.py validate --live --json`
 
-8. Keep capture mode `manual` until the user explicitly changes it after initialization.
+9. Keep capture mode `manual` until the user explicitly changes it after initialization.
 
 ## Recovery
 
 - `CLI_NOT_FOUND`: install/configure `lark-cli`, or set `LARK_CLI_PATH` to its executable, then retry. Do not proceed to resource creation without a verified user login.
 - `repair_required`: read `last_error`; rerun apply after fixing authentication, permission, or transient failures.
+- `WIKI_CATEGORY_ORDER_MISMATCH`: do not report installation success. Show the exact `actual` and `expected` numbered directory sequences from `last_error`. With explicit user confirmation, use the authenticated Feishu browser UI to drag only the eight managed root category nodes into `1` through `8` order; preserve every child node and leave unrelated root nodes in place. Then rerun `apply --confirm-create --json` and `validate --live --json`. If browser control is unavailable, give the user the exact manual drag order and keep status `repair_required` until a later live read-back passes.
 - `AUTH_IDENTITY_MISMATCH`: stop. Restore the originally bound Feishu login or initialize a separate private instance; never rewrite `owner_open_id`.
 - Manifest digest mismatch: stop. The resource schema changed and needs an explicit migration; do not create another instance silently.
 - Multiple exact-name matches: stop and ask for manual inspection. Do not guess which resource to adopt.
@@ -77,7 +79,7 @@ The private file is outside the installed Skill directory so Skill upgrades cann
 
 A ready instance contains:
 
-- two Wiki spaces and sixteen domain-category Docx nodes;
+- two Wiki spaces and sixteen domain-category Docx nodes whose sidebar titles are numbered `1｜…` through `8｜…` and whose live root-node token order matches the manifest;
 - personal and enterprise index Bases with their complete field schemas and read-back field IDs;
 - eight fixed personal category summary rows;
 - one governance Base with inbox, ownership, and ledger tables and read-back field IDs;

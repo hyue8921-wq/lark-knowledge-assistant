@@ -12,11 +12,11 @@ Resolve the private instance before any operation by running `python scripts/boo
 1. Run `python scripts/bootstrap.py status --json`.
 2. If status is `ready`, verify the current user with `auth-check --json`, then continue with the ordinary query or save workflow using the returned private configuration path.
 3. If status is `not_configured`, `planned`, `provisioning`, or `repair_required`, fail closed for ordinary knowledge writes and read `references/bootstrap.md`.
-4. Generate a local-only plan before any Feishu mutation. Show the exact spaces, category nodes, Bases, tables, and field counts to the user.
+4. Generate a local-only plan before any Feishu mutation. Show the exact spaces, semantic category names, numbered `wiki_title` directory names, Bases, tables, and field counts to the user.
 5. Verify user authentication and bind the first verified `open_id` as the immutable instance owner. If authorization is missing, use the `lark-shared` split flow; never store the authorization URL or device code in the private instance file. Stop on `AUTH_IDENTITY_MISMATCH`; never replace the bound owner.
 6. Create resources only after explicit user approval by running `python scripts/bootstrap.py apply --confirm-create --json`.
 7. Resume the same instance after interruption. Never generate a second plan or a second instance merely because one step failed.
-8. Run `python scripts/bootstrap.py validate --live --json` and require status `ready` before enabling ordinary writes.
+8. Run `python scripts/bootstrap.py validate --live --json` and require status `ready` before enabling ordinary writes. Treat `WIKI_CATEGORY_ORDER_MISMATCH` as an incomplete installation: after explicit confirmation, reorder only the eight managed root nodes in the authenticated Feishu browser to match `1` through `8`, preserve their children, rerun apply, and require a passing live read-back.
 9. Keep capture mode `manual` after initialization until the user explicitly changes it.
 
 ## Query workflow

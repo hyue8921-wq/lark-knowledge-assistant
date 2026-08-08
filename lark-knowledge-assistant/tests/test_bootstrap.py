@@ -34,10 +34,12 @@ class FakeRunner:
         fail_after_writes: int | None = None,
         auth_open_id: str = "ou-test-user",
         space_list_visibility_misses: int = 0,
+        reverse_node_lists: bool = False,
     ) -> None:
         self.fail_after_writes = fail_after_writes
         self.auth_open_id = auth_open_id
         self.space_list_visibility_misses = space_list_visibility_misses
+        self.reverse_node_lists = reverse_node_lists
         self.write_attempts = 0
         self.successful_writes = 0
         self.calls: list[list[str]] = []
@@ -73,7 +75,10 @@ class FakeRunner:
             return item
         if command == ("wiki", "+node-list"):
             space_id = flag(argv, "--space-id")
-            return {"items": [item for item in self.nodes if item["space_id"] == space_id]}
+            nodes = [item for item in self.nodes if item["space_id"] == space_id]
+            if self.reverse_node_lists:
+                nodes = list(reversed(nodes))
+            return {"data": {"nodes": nodes}}
         if command == ("wiki", "+node-create"):
             item = {
                 "title": flag(argv, "--title"),
@@ -206,6 +211,11 @@ class BootstrapTests(unittest.TestCase):
             for space in summary["wiki_spaces"]
             for category in space["categories"]
         })
+        for space in summary["wiki_spaces"]:
+            self.assertEqual(
+                [category["wiki_title"].split("｜", 1)[0] for category in space["categories"]],
+                [str(index) for index in range(1, 9)],
+            )
 
     def test_taxonomy_separates_domains_from_knowledge_types(self) -> None:
         spaces = {space["key"]: space for space in self.manifest["wiki_spaces"]}
@@ -245,12 +255,41 @@ class BootstrapTests(unittest.TestCase):
         result = engine.provision()
         self.assertEqual(result["status"], "ready")
         self.assertTrue(BOOT.validate_state(result, self.manifest)["ok"])
+        created_wiki_titles = [
+            flag(call, "--title")
+            for call in runner.calls
+            if call[:2] == ["wiki", "+node-create"]
+        ]
+        self.assertEqual(
+            created_wiki_titles,
+            [
+                category["wiki_title"]
+                for space in self.manifest["wiki_spaces"]
+                for category in space["categories"]
+            ],
+        )
         first_write_count = runner.successful_writes
         self.assertEqual(first_write_count, 31)
 
         resumed = BOOT.load_json(self.config)
         self.engine(resumed, runner).provision()
         self.assertEqual(runner.successful_writes, first_write_count)
+
+    def test_live_validation_rejects_shuffled_wiki_category_order(self) -> None:
+        state = self.planned_state()
+        runner = FakeRunner(reverse_node_lists=True)
+        with self.assertRaises(BOOT.BootstrapFailure) as raised:
+            self.engine(state, runner).provision()
+        self.assertEqual(raised.exception.code, "WIKI_CATEGORY_ORDER_MISMATCH")
+        stored = BOOT.load_json(self.config)
+        self.assertEqual(stored["status"], "repair_required")
+        self.assertEqual(stored["last_error"]["code"], "WIKI_CATEGORY_ORDER_MISMATCH")
+        self.assertIn("actual=", stored["last_error"]["message"])
+        self.assertIn("expected=", stored["last_error"]["message"])
+
+    def test_direct_items_accepts_current_wiki_nodes_envelope(self) -> None:
+        nodes = [{"node_token": "wik-1", "title": "1｜示例"}]
+        self.assertEqual(BOOT.direct_items({"data": {"nodes": nodes}}), nodes)
 
     def test_interruption_resumes_without_recreating_completed_resources(self) -> None:
         state = self.planned_state()

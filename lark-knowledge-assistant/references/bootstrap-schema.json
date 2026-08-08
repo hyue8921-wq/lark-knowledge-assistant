@@ -10,14 +10,14 @@
       "name": "个人知识库",
       "description": "由 Codex 飞书双库知识助手管理的个人知识空间",
       "categories": [
-        {"key": "self_principles", "title": "自我认知与个人原则"},
-        {"key": "goals_decisions", "title": "目标规划与个人决策"},
-        {"key": "health_lifestyle", "title": "健康与生活方式"},
-        {"key": "career_learning", "title": "职业发展与能力学习"},
-        {"key": "personal_projects", "title": "个人项目与内容创作"},
-        {"key": "personal_finance", "title": "个人财务与资产"},
-        {"key": "relationships_resources", "title": "人际关系与个人资源"},
-        {"key": "experience_review", "title": "人生经历与复盘"}
+        {"key": "self_principles", "title": "自我认知与个人原则", "wiki_title": "1｜自我认知与个人原则"},
+        {"key": "goals_decisions", "title": "目标规划与个人决策", "wiki_title": "2｜目标规划与个人决策"},
+        {"key": "health_lifestyle", "title": "健康与生活方式", "wiki_title": "3｜健康与生活方式"},
+        {"key": "career_learning", "title": "职业发展与能力学习", "wiki_title": "4｜职业发展与能力学习"},
+        {"key": "personal_projects", "title": "个人项目与内容创作", "wiki_title": "5｜个人项目与内容创作"},
+        {"key": "personal_finance", "title": "个人财务与资产", "wiki_title": "6｜个人财务与资产"},
+        {"key": "relationships_resources", "title": "人际关系与个人资源", "wiki_title": "7｜人际关系与个人资源"},
+        {"key": "experience_review", "title": "人生经历与复盘", "wiki_title": "8｜人生经历与复盘"}
       ]
     },
     {
@@ -25,14 +25,14 @@
       "name": "企业知识库",
       "description": "由 Codex 飞书双库知识助手管理的企业知识空间",
       "categories": [
-        {"key": "strategy_governance", "title": "战略治理与企业文化"},
-        {"key": "product_technology", "title": "产品技术与解决方案"},
-        {"key": "marketing_growth", "title": "品牌市场与增长"},
-        {"key": "customer_sales", "title": "客户销售与商业机会"},
-        {"key": "delivery_operations", "title": "交付运营与服务流程"},
-        {"key": "organization_projects", "title": "组织管理与项目协作"},
-        {"key": "finance_risk", "title": "财务法务合规与风险"},
-        {"key": "industry_knowledge", "title": "行业研究与企业知识资产"}
+        {"key": "strategy_governance", "title": "战略治理与企业文化", "wiki_title": "1｜战略治理与企业文化"},
+        {"key": "product_technology", "title": "产品技术与解决方案", "wiki_title": "2｜产品技术与解决方案"},
+        {"key": "marketing_growth", "title": "品牌市场与增长", "wiki_title": "3｜品牌市场与增长"},
+        {"key": "customer_sales", "title": "客户销售与商业机会", "wiki_title": "4｜客户销售与商业机会"},
+        {"key": "delivery_operations", "title": "交付运营与服务流程", "wiki_title": "5｜交付运营与服务流程"},
+        {"key": "organization_projects", "title": "组织管理与项目协作", "wiki_title": "6｜组织管理与项目协作"},
+        {"key": "finance_risk", "title": "财务法务合规与风险", "wiki_title": "7｜财务法务合规与风险"},
+        {"key": "industry_knowledge", "title": "行业研究与企业知识资产", "wiki_title": "8｜行业研究与企业知识资产"}
       ]
     }
   ],
