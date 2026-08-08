@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Per-user Feishu state and locks must never enter Git.
+.lark-knowledge-assistant/
+**/instance.json
+**/instance.json.lock
+**/*.tmp
+
+# Live acceptance evidence may contain Feishu resource identifiers.
+quality/
+*-auth*.png

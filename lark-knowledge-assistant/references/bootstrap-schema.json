@@ -1,0 +1,191 @@
+{
+  "schema_version": 4,
+  "resource_owner": "authenticated_user",
+  "binding_policy": "private_state_only",
+  "authorization_domains": ["docs", "drive"],
+  "timezone": "Asia/Shanghai",
+  "wiki_spaces": [
+    {
+      "key": "personal",
+      "name": "个人知识库",
+      "description": "由 Codex 飞书双库知识助手管理的个人知识空间",
+      "categories": [
+        {"key": "self_principles", "title": "自我认知与个人原则"},
+        {"key": "goals_decisions", "title": "目标规划与个人决策"},
+        {"key": "health_lifestyle", "title": "健康与生活方式"},
+        {"key": "career_learning", "title": "职业发展与能力学习"},
+        {"key": "personal_projects", "title": "个人项目与内容创作"},
+        {"key": "personal_finance", "title": "个人财务与资产"},
+        {"key": "relationships_resources", "title": "人际关系与个人资源"},
+        {"key": "experience_review", "title": "人生经历与复盘"}
+      ]
+    },
+    {
+      "key": "enterprise",
+      "name": "企业知识库",
+      "description": "由 Codex 飞书双库知识助手管理的企业知识空间",
+      "categories": [
+        {"key": "strategy_governance", "title": "战略治理与企业文化"},
+        {"key": "product_technology", "title": "产品技术与解决方案"},
+        {"key": "marketing_growth", "title": "品牌市场与增长"},
+        {"key": "customer_sales", "title": "客户销售与商业机会"},
+        {"key": "delivery_operations", "title": "交付运营与服务流程"},
+        {"key": "organization_projects", "title": "组织管理与项目协作"},
+        {"key": "finance_risk", "title": "财务法务合规与风险"},
+        {"key": "industry_knowledge", "title": "行业研究与企业知识资产"}
+      ]
+    }
+  ],
+  "bases": [
+    {
+      "key": "personal_index",
+      "name": "个人知识索引",
+      "tables": [
+        {
+          "key": "index",
+          "name": "个人知识索引",
+          "fields": [
+            {"name":"知识标题","type":"text"},
+            {"name":"个人分类","type":"select","multiple":false,"options":[{"name":"自我认知与个人原则"},{"name":"目标规划与个人决策"},{"name":"健康与生活方式"},{"name":"职业发展与能力学习"},{"name":"个人项目与内容创作"},{"name":"个人财务与资产"},{"name":"人际关系与个人资源"},{"name":"人生经历与复盘"}]},
+            {"name":"知识类型","type":"select","multiple":false,"options":[{"name":"基础档案"},{"name":"观点原则"},{"name":"目标计划"},{"name":"决策记录"},{"name":"事件记录"},{"name":"项目记录"},{"name":"客户记录"},{"name":"会议纪要"},{"name":"案例复盘"},{"name":"流程SOP"},{"name":"产品文档"},{"name":"数据报告"},{"name":"模板工具"},{"name":"外部参考"}]},
+            {"name":"摘要","type":"text"},
+            {"name":"关键词","type":"text"},
+            {"name":"飞书文档链接","type":"text","style":{"type":"url"}},
+            {"name":"状态","type":"select","multiple":false,"options":[{"name":"待确认"},{"name":"已发布"},{"name":"已归档"}]},
+            {"name":"事件编号","type":"text"},
+            {"name":"事实状态","type":"select","multiple":false,"options":[{"name":"已确认事实"},{"name":"用户陈述"},{"name":"第三方信息"},{"name":"推测判断"},{"name":"存在冲突"},{"name":"待补充"}]},
+            {"name":"时效状态","type":"select","multiple":false,"options":[{"name":"当前有效"},{"name":"历史记录"},{"name":"已被替代"},{"name":"有效期未知"},{"name":"存在冲突"}]},
+            {"name":"信息来源","type":"text"},
+            {"name":"陈述时间","type":"datetime"},
+            {"name":"事件时间","type":"datetime"},
+            {"name":"生效时间","type":"datetime"},
+            {"name":"失效时间","type":"datetime"},
+            {"name":"最后确认时间","type":"datetime"},
+            {"name":"替代记录","type":"text"},
+            {"name":"保留状态","type":"select","multiple":false,"default_value":["保留"],"options":[{"name":"保留"},{"name":"隐藏"},{"name":"待删除"},{"name":"源已删除"}]},
+            {"name":"操作编号","type":"text"},
+            {"name":"来源类型","type":"select","multiple":false,"options":[{"name":"文字"},{"name":"文件"},{"name":"历史迁移"}]},
+            {"name":"链接状态","type":"select","multiple":false,"options":[{"name":"正常"},{"name":"无法访问"},{"name":"待修复"}]},
+            {"name":"最近核验时间","type":"datetime"},
+            {"name":"更新时间","type":"updated_at"}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "enterprise_index",
+      "name": "企业知识索引",
+      "tables": [
+        {
+          "key": "index",
+          "name": "企业知识索引",
+          "fields": [
+            {"name":"知识标题","type":"text"},
+            {"name":"企业分类","type":"select","multiple":false,"options":[{"name":"战略治理与企业文化"},{"name":"产品技术与解决方案"},{"name":"品牌市场与增长"},{"name":"客户销售与商业机会"},{"name":"交付运营与服务流程"},{"name":"组织管理与项目协作"},{"name":"财务法务合规与风险"},{"name":"行业研究与企业知识资产"}]},
+            {"name":"知识类型","type":"select","multiple":false,"options":[{"name":"基础档案"},{"name":"观点原则"},{"name":"目标计划"},{"name":"决策记录"},{"name":"事件记录"},{"name":"项目记录"},{"name":"客户记录"},{"name":"会议纪要"},{"name":"案例复盘"},{"name":"流程SOP"},{"name":"产品文档"},{"name":"数据报告"},{"name":"模板工具"},{"name":"外部参考"}]},
+            {"name":"摘要","type":"text"},
+            {"name":"关键词","type":"text"},
+            {"name":"飞书文档链接","type":"text","style":{"type":"url"}},
+            {"name":"文档节点","type":"text"},
+            {"name":"文档版本","type":"text"},
+            {"name":"内容指纹","type":"text"},
+            {"name":"同步状态","type":"select","multiple":false,"options":[{"name":"已同步"},{"name":"待审核"},{"name":"失败"}]},
+            {"name":"最近同步时间","type":"datetime"},
+            {"name":"最近修改人","type":"text"},
+            {"name":"状态","type":"select","multiple":false,"options":[{"name":"待补充"},{"name":"已发布"},{"name":"已归档"}]},
+            {"name":"事件编号","type":"text"},
+            {"name":"事实状态","type":"select","multiple":false,"options":[{"name":"已确认事实"},{"name":"用户陈述"},{"name":"第三方信息"},{"name":"推测判断"},{"name":"存在冲突"},{"name":"待补充"}]},
+            {"name":"时效状态","type":"select","multiple":false,"options":[{"name":"当前有效"},{"name":"历史记录"},{"name":"已被替代"},{"name":"有效期未知"},{"name":"存在冲突"}]},
+            {"name":"信息来源","type":"text"},
+            {"name":"陈述时间","type":"datetime"},
+            {"name":"事件时间","type":"datetime"},
+            {"name":"生效时间","type":"datetime"},
+            {"name":"失效时间","type":"datetime"},
+            {"name":"最后确认时间","type":"datetime"},
+            {"name":"替代记录","type":"text"},
+            {"name":"保留状态","type":"select","multiple":false,"default_value":["保留"],"options":[{"name":"保留"},{"name":"隐藏"},{"name":"待删除"},{"name":"源已删除"}]},
+            {"name":"操作编号","type":"text"},
+            {"name":"来源类型","type":"select","multiple":false,"options":[{"name":"文字"},{"name":"文件"},{"name":"历史迁移"},{"name":"飞书员工编辑"}]},
+            {"name":"链接状态","type":"select","multiple":false,"options":[{"name":"正常"},{"name":"无法访问"},{"name":"待修复"}]},
+            {"name":"最近核验时间","type":"datetime"},
+            {"name":"更新时间","type":"updated_at"}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "governance",
+      "name": "知识治理中心",
+      "tables": [
+        {
+          "key": "inbox",
+          "name": "待分类知识收件箱",
+          "fields": [
+            {"name":"原始内容","type":"text"},
+            {"name":"推荐范围","type":"select","multiple":false,"options":[{"name":"个人"},{"name":"企业"},{"name":"混合"},{"name":"未知"}]},
+            {"name":"推荐分类","type":"text"},
+            {"name":"判断理由","type":"text"},
+            {"name":"置信度","type":"number"},
+            {"name":"来源","type":"text"},
+            {"name":"状态","type":"select","multiple":false,"default_value":["待分类"],"options":[{"name":"待分类"},{"name":"已归档"},{"name":"已忽略"}]},
+            {"name":"创建时间","type":"created_at"},
+            {"name":"关联事件编号","type":"text"},
+            {"name":"归档位置","type":"text","style":{"type":"url"}},
+            {"name":"处理说明","type":"text"},
+            {"name":"处理时间","type":"datetime"},
+            {"name":"事实状态","type":"select","multiple":false,"options":[{"name":"已确认事实"},{"name":"用户陈述"},{"name":"第三方信息"},{"name":"推测判断"},{"name":"存在冲突"},{"name":"待补充"}]},
+            {"name":"时效状态","type":"select","multiple":false,"options":[{"name":"当前有效"},{"name":"历史记录"},{"name":"已被替代"},{"name":"有效期未知"},{"name":"存在冲突"}]},
+            {"name":"陈述时间","type":"datetime"},
+            {"name":"事件时间","type":"datetime"},
+            {"name":"操作编号","type":"text"}
+          ]
+        },
+        {
+          "key": "ownership",
+          "name": "客户归属表",
+          "fields": [
+            {"name":"显示称呼","type":"text"},
+            {"name":"真实姓名","type":"text"},
+            {"name":"所属机构","type":"text"},
+            {"name":"职业与行业","type":"text"},
+            {"name":"关系类型","type":"select","multiple":false,"options":[{"name":"客户"},{"name":"潜在客户"},{"name":"朋友"},{"name":"同事"},{"name":"供应商"},{"name":"合作伙伴"},{"name":"其他"}]},
+            {"name":"客户归属","type":"select","multiple":false,"options":[{"name":"企业客户"},{"name":"个人业务客户"},{"name":"待核实"}]},
+            {"name":"客户唯一标识","type":"text"},
+            {"name":"别名","type":"text"},
+            {"name":"企业客户文档链接","type":"text","style":{"type":"url"}},
+            {"name":"状态","type":"select","multiple":false,"default_value":["有效"],"options":[{"name":"有效"},{"name":"已结束"},{"name":"待核实"}]},
+            {"name":"备注","type":"text"},
+            {"name":"更新时间","type":"updated_at"},
+            {"name":"生效时间","type":"datetime"},
+            {"name":"失效时间","type":"datetime"},
+            {"name":"当前有效","type":"checkbox"},
+            {"name":"关系事件编号","type":"text"},
+            {"name":"操作编号","type":"text"}
+          ]
+        },
+        {
+          "key": "ledger",
+          "name": "知识写入日志",
+          "fields": [
+            {"name":"操作编号","type":"text"},
+            {"name":"幂等键","type":"text"},
+            {"name":"批次编号","type":"text"},
+            {"name":"事件编号","type":"text"},
+            {"name":"操作类型","type":"select","multiple":false,"options":[{"name":"新建"},{"name":"更新"},{"name":"合并"},{"name":"纠正"},{"name":"归档"},{"name":"删除"},{"name":"批量导入"},{"name":"维护"},{"name":"员工编辑同步"}]},
+            {"name":"目标范围","type":"select","multiple":false,"options":[{"name":"个人"},{"name":"企业"},{"name":"待分类"},{"name":"客户关系"}]},
+            {"name":"阶段","type":"select","multiple":false,"default_value":["准备"],"options":[{"name":"准备"},{"name":"文档已写"},{"name":"索引已写"},{"name":"已完成"},{"name":"待修复"},{"name":"已取消"}]},
+            {"name":"文档标识","type":"text"},
+            {"name":"索引记录ID","type":"text"},
+            {"name":"请求摘要","type":"text"},
+            {"name":"错误说明","type":"text"},
+            {"name":"重试次数","type":"number"},
+            {"name":"开始时间","type":"datetime"},
+            {"name":"完成时间","type":"datetime"},
+            {"name":"创建时间","type":"created_at"},
+            {"name":"更新时间","type":"updated_at"}
+          ]
+        }
+      ]
+    }
+  ]
+}

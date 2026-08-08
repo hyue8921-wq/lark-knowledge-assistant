@@ -1,0 +1,7 @@
+interface:
+  display_name: "飞书双库知识助手"
+  short_description: "初始化并管理飞书个人与企业双知识库"
+  default_prompt: "Use $lark-knowledge-assistant to initialize or use my private Feishu personal and enterprise knowledge bases."
+
+policy:
+  allow_implicit_invocation: true
